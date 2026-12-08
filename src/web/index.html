@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAKSAKA - Rangkaian Kertas Kerja Anggaran Otomatis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#alur-proses">Lewati ke panel kerja</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+        </span>
+        <h1 title="Rangkaian Kertas Kerja Anggaran Otomatis">RAKSAKA</h1>
+      </div>
+
+      <div class="header-right">
+        <nav class="header-nav" aria-label="Navigasi halaman">
+          <a class="nav-link" href="#alur-proses">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
+            <span>Proses</span>
+          </a>
+          <a class="nav-link" href="#daftar-dokumen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+            <span>Sheet</span>
+          </a>
+          <a class="nav-link" href="#riwayat-hasil">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg>
+            <span>Riwayat</span>
+          </a>
+        </nav>
+
+        <button id="theme-toggle" type="button" class="btn btn-secondary btn-icon" aria-pressed="false" aria-label="Ganti ke mode gelap" title="Mode gelap">
+          <svg class="icon-theme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container workspace">
+    <section id="alur-proses" class="panel workbench" aria-labelledby="config-heading">
+      <h2 id="config-heading" class="sr-only">Pengaturan RKA</h2>
+
+      <!-- Sumber Folder -->
+      <div class="wb-row">
+        <div class="field-group">
+          <label for="input-dir">Folder RKA Sumber</label>
+          <div class="input-row">
+            <input id="input-dir" type="text" autocomplete="off" spellcheck="false" placeholder="Tempel path folder RKA (.xlsx)...">
+            <button id="btn-pick-folder" type="button" class="btn btn-secondary btn-icon" aria-label="Pilih folder RKA" title="Pilih folder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+            <button id="btn-scan" type="button" class="btn btn-secondary btn-icon" aria-label="Pindai folder" title="Pindai folder">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+            </button>
+          </div>
+          <div id="folder-chips" class="folder-chips" hidden aria-label="Folder cepat"></div>
+        </div>
+      </div>
+
+      <!-- Periode, Tahun & Tujuan Simpan -->
+      <div class="wb-row wb-controls">
+        <div class="field-group">
+          <span class="field-label-text" id="lbl-periode">Periode</span>
+          <div class="seg-group" role="group" aria-labelledby="lbl-periode">
+            <button type="button" class="btn-mode is-active" data-mode="auto" aria-pressed="true" title="Deteksi periode otomatis">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 12h6m6 0h6"/></svg>
+              <span>Auto</span>
+            </button>
+            <button type="button" class="btn-mode" data-mode="penetapan" aria-pressed="false" title="Format Penetapan 7 kolom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              <span>Penetapan</span>
+            </button>
+            <button type="button" class="btn-mode" data-mode="perubahan" aria-pressed="false" title="Format Perubahan 13 kolom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>
+              <span>Perubahan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group field-year">
+          <label for="tahun-input">Tahun</label>
+          <input id="tahun-input" type="text" maxlength="4" inputmode="numeric" placeholder="Auto">
+        </div>
+
+        <div class="field-group">
+          <span class="field-label-text" id="lbl-save-target">Simpan ke</span>
+          <div class="seg-group" role="group" aria-labelledby="lbl-save-target">
+            <button type="button" class="btn-target is-active" data-target="local" aria-pressed="true" title="Simpan ke folder output lokal">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" x2="6.01" y1="16" y2="16"/><line x1="10" x2="10.01" y1="16" y2="16"/></svg>
+              <span>Lokal</span>
+            </button>
+            <button type="button" class="btn-target" data-target="gdrive" aria-pressed="false" title="Unggah langsung ke Google Spreadsheet">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+              <span>Drive</span>
+            </button>
+            <button type="button" class="btn-target" data-target="both" aria-pressed="false" title="Simpan lokal dan unggah ke Google Drive">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+              <span>Keduanya</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lokasi Output / Google Drive -->
+      <div class="wb-row wb-targets">
+        <div id="save-local-panel" class="field-group">
+          <label for="output-path">File Output (Folder <code>output</code>)</label>
+          <div class="input-row">
+            <input id="output-path" type="text" autocomplete="off" spellcheck="false">
+            <button id="btn-pick-output" type="button" class="btn btn-secondary btn-icon" aria-label="Ubah lokasi file output" title="Ubah file output">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11.5V5a2 2 0 0 1 2-2h3.9c.7 0 1.3.3 1.7.9l.8 1.2c.4.6 1 .9 1.7.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9.5"/><path d="M11.378 13.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>
+            </button>
+            <button id="btn-open-output-dir" type="button" class="btn btn-secondary btn-icon" aria-label="Buka folder output" title="Buka folder output">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M12 10v6"/><path d="m15 13-3 3-3-3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="save-drive-panel" class="drive-box" hidden>
+          <div class="drive-auth-bar">
+            <div class="drive-auth-info">
+              <span id="gdrive-auth-badge" class="auth-badge is-off">Drive: Memeriksa...</span>
+              <span id="gdrive-auth-link-wrap" class="auth-link-wrap" hidden></span>
+            </div>
+            <div class="drive-auth-actions">
+              <button id="btn-gdrive-login" type="button" class="btn btn-secondary btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" x2="3" y1="12" y2="12"/></svg>
+                <span>Login Drive</span>
+              </button>
+              <button id="btn-gdrive-logout" type="button" class="btn btn-secondary btn-icon" hidden aria-label="Logout Google Drive" title="Logout Drive">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="gdrive-folder-url">Link Folder Google Drive</label>
+            <div class="input-row">
+              <input id="gdrive-folder-url" type="url" autocomplete="off" spellcheck="false" placeholder="https://drive.google.com/drive/folders/...">
+              <button id="btn-check-gdrive" type="button" class="btn btn-secondary btn-icon" aria-label="Cek folder Google Drive" title="Cek folder Drive">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+              </button>
+            </div>
+            <p id="gdrive-status" class="field-hint" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Eksekusi & Opsi -->
+      <div class="wb-row wb-actions">
+        <div class="wb-left-meta">
+          <details id="adv-details" class="adv-details">
+            <summary>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Opsi Sheet</span>
+            </summary>
+            <div class="adv-body">
+              <div class="options-list">
+                <label class="checkbox-item" for="opt-standardize">
+                  <input id="opt-standardize" type="checkbox" checked>
+                  <span>Seragamkan judul Ringkasan Paket</span>
+                </label>
+                <label class="checkbox-item" for="opt-widen">
+                  <input id="opt-widen" type="checkbox" checked>
+                  <span>Lebarkan kolom angka otomatis</span>
+                </label>
+                <label class="checkbox-item" for="opt-backlink">
+                  <input id="opt-backlink" type="checkbox" checked>
+                  <span>Sematkan tombol Menu Halaman di sel B1</span>
+                </label>
+              </div>
+            </div>
+          </details>
+          <p id="status-live" class="status-text" aria-live="polite"></p>
+        </div>
+
+        <button id="btn-process" type="button" class="btn btn-primary" disabled>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></svg>
+          <span id="btn-process-label">Gabungkan Excel</span>
+        </button>
+      </div>
+
+      <div id="feedback-banner" class="feedback-banner" hidden role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- Strip Ringkas Hasil Pindai -->
+    <section id="summary-section" class="summary-bar" hidden aria-label="Ringkasan hasil pindai">
+      <div class="summary-main">
+        <span id="metric-doctype-tag" class="type-pill"></span>
+        <strong id="metric-total" class="metric-hero-value tabular">Rp 0,00</strong>
+      </div>
+      <div class="summary-pills">
+        <div class="summary-stat">
+          <span class="metric-label">Sheet</span>
+          <strong id="metric-count" class="metric-value tabular">0</strong>
+        </div>
+        <div class="summary-stat">
+          <span class="metric-label">Beda</span>
+          <strong id="metric-anomaly" class="metric-value tabular">0</strong>
+        </div>
+        <div class="summary-stat">
+          <span class="metric-label">Rp 0</span>
+          <strong id="metric-zero" class="metric-value tabular">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Daftar Sheet -->
+    <section id="daftar-dokumen" class="panel table-panel" aria-labelledby="register-heading">
+      <div class="register-toolbar">
+        <div class="toolbar-title-wrap">
+          <h2 id="register-heading">Daftar Sheet</h2>
+          <span id="metric-sort-note" class="panel-desc"></span>
+        </div>
+        <div class="toolbar-controls">
+          <div class="filter-group" role="group" aria-label="Filter status">
+            <button type="button" class="btn-filter is-active" data-filter="all" aria-pressed="true">Semua</button>
+            <button type="button" class="btn-filter" data-filter="anomaly" aria-pressed="false">Beda</button>
+            <button type="button" class="btn-filter" data-filter="zero" aria-pressed="false">Rp 0</button>
+          </div>
+          <div class="search-box">
+            <svg class="search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <label for="search-input" class="sr-only">Cari sheet atau sub kegiatan</label>
+            <input id="search-input" type="search" placeholder="Cari sub kegiatan...">
+          </div>
+          <button id="btn-reset-names" type="button" class="btn btn-secondary btn-icon" aria-label="Reset nama sheet" title="Reset nama sheet">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="state-loading" class="state-box" hidden>
+        <p class="state-title">Memindai folder...</p>
+      </div>
+
+      <div id="state-error" class="state-box state-error" hidden role="alert">
+        <p class="state-title">Gagal memindai folder</p>
+        <p id="error-detail" class="state-desc"></p>
+        <button id="btn-retry-scan" type="button" class="btn btn-secondary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <span>Coba Lagi</span>
+        </button>
+      </div>
+
+      <div id="state-empty" class="state-box" hidden>
+        <p id="empty-title" class="state-title">Belum ada file RKA</p>
+        <p id="empty-desc" class="state-desc"></p>
+        <button id="btn-clear-filter" type="button" class="btn btn-secondary" hidden>Tampilkan Semua</button>
+      </div>
+
+      <div id="table-wrap" class="table-wrap" hidden>
+        <table class="rka-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-no">No</th>
+              <th scope="col" class="col-sheet">Link Sheet</th>
+              <th scope="col" class="col-sub">Sub Kegiatan</th>
+              <th scope="col" class="col-pagu">Pagu</th>
+              <th scope="col" class="col-status">Status</th>
+            </tr>
+          </thead>
+          <tbody id="rka-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Riwayat Hasil -->
+    <section id="riwayat-hasil" class="panel history-panel" aria-labelledby="history-heading">
+      <div class="history-header">
+        <h2 id="history-heading">Riwayat Hasil</h2>
+      </div>
+
+      <div id="history-empty" class="state-box" hidden>
+        <p class="state-title">Belum ada riwayat</p>
+      </div>
+
+      <div id="history-table-wrap" class="table-wrap" hidden>
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th scope="col">Sumber</th>
+              <th scope="col">Periode</th>
+              <th scope="col">Pagu</th>
+              <th scope="col" class="col-hist-actions">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="history-dialog" class="history-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <div>
+          <h3 id="dialog-title">Detail RKA</h3>
+          <p id="dialog-subtitle" class="dialog-sub"></p>
+        </div>
+        <button id="btn-close-dialog" type="button" class="btn btn-secondary btn-icon" aria-label="Tutup pratinjau" title="Tutup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="dialog-meta" class="dialog-meta"></div>
+
+      <div class="dialog-body">
+        <div class="table-wrap dialog-table-wrap">
+          <table class="dialog-table">
+            <thead id="dialog-thead"></thead>
+            <tbody id="dialog-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="dialog-footer" class="dialog-footer"></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>RAKSAKA - Rangkaian Kertas Kerja Anggaran Otomatis | BKPSDM Kota Pekalongan</p>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

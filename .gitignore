@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.xlsx
+~$*
+output/
+src/history.json
+RKA Rincian Belanja*/
+.DS_Store
+Thumbs.db
